@@ -1,7 +1,15 @@
 # Sherisa Khan: portfolio
 
-My software projects on one page. Everything is in `index.html`: no build step and nothing to install.
+Live at https://sherisak.github.io
 
-To view it, open `index.html` in a browser.
+- `index.html`: the portfolio page
+- `repairs/`: repair tracker demo
+- `practice/`: CSEC practice demo
+- `helpdesk/`: school IT help desk demo
+- `assets/`: shared styles, helpers and typeface
 
-The page uses the [Archivo](https://github.com/Omnibus-Type/Archivo) typeface, under the SIL Open Font License.
+Plain HTML, CSS and JavaScript, with no build step. The three demos use made-up data and save changes only in the visitor's browser. They were written with help from an AI coding assistant.
+
+To run it on your computer: `python3 -m http.server`, then open http://localhost:8000.
+
+Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License.

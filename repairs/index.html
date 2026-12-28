@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair tracker</title>
+<link rel="stylesheet" href="../assets/apps.css">
+<style>summary{font-weight:700;font-size:1.15rem;cursor:pointer;padding:.3rem 0}
+.job{background:#fff;padding:1.1rem 1.25rem;margin-bottom:.75rem;display:grid;grid-template-columns:1fr 15rem;gap:1rem 2rem}
+.job p{margin:.35rem 0 0}.job label{font-size:.95rem}.head{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center}
+.steps{list-style:none;padding:0;margin:1rem 0 0}.steps li{padding:.5rem 0 .5rem 1rem;border-left:5px solid var(--rule)}.steps .done{border-color:var(--main)}.steps .now{border-color:var(--main);background:var(--canary);font-weight:700}
+@media(max-width:700px){.job{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>Repair tracker</h1><a href="../">Sherisa Khan’s portfolio</a></div></header>
+<div class="note"><div class="wrap">Demo with made-up customers. Changes stay in your browser. <button type="button" id="reset">Start over</button></div></div>
+<main class="wrap">
+<div class="row" style="margin-bottom:1.25rem"><button type="button" id="shopTab" aria-pressed="true">Workshop</button><button type="button" id="customerTab" aria-pressed="false">Customer check</button></div>
+<div id="shop">
+ <section class="panel"><details id="addBox"><summary>Add a repair</summary>
+  <form id="add" style="margin-top:1rem">
+   <label>Customer name<input name="customer" required maxlength="60"></label>
+   <label>Phone<input name="phone" type="tel" required maxlength="20"></label>
+   <label>Device<input name="device" required maxlength="80"></label>
+   <label>Estimate (GYD)<input name="cost" type="number" min="0" step="500" value="0" required></label>
+   <label class="full">What is wrong with it?<textarea name="fault" required maxlength="400"></textarea></label>
+   <div class="full"><button class="go">Add repair</button></div>
+  </form></details>
+  <p id="added" role="status" style="margin:.8rem 0 0" hidden></p>
+ </section>
+ <section class="panel">
+  <label>Search by name, phone, device or job number<input id="q" type="search"></label>
+  <div class="row" id="filters" style="margin-top:.9rem"></div>
+ </section>
+ <p id="count" class="soft" aria-live="polite"></p>
+ <ul class="plain" id="list"></ul>
+</div>
+<div id="customer" hidden>
+ <section class="panel"><h2>Where is my repair?</h2>
+  <form id="check"><label>Job number<input id="code" required placeholder="TR-1003" autocapitalize="characters"></label><div style="align-self:end"><button class="go">Check my repair</button></div></form>
+  <div id="answer" aria-live="polite" style="margin-top:1.25rem"></div>
+ </section>
+</div>
+</main>
+<script src="../assets/apps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

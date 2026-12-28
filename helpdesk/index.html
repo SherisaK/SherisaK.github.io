@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School IT help desk</title>
+<link rel="stylesheet" href="../assets/apps.css">
+<style>.board{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:start}.col>h3{padding:.6rem 0;border-bottom:4px solid var(--main);margin-bottom:.75rem}
+.item{background:#fff;padding:1rem;margin-bottom:.75rem}.item p{margin:.4rem 0 .7rem}#tips{background:var(--bg);padding:.9rem 1rem}#tips ul{margin:.3rem 0 0;padding-left:1.2rem}
+@media(max-width:760px){.board{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><h1>School IT help desk</h1><a href="../">Sherisa Khan’s portfolio</a></div></header>
+<div class="note"><div class="wrap">Demo with made-up reports. Changes stay in your browser. <button type="button" id="reset">Start over</button></div></div>
+<main class="wrap">
+<section class="panel"><h2>Report a problem</h2>
+ <form id="report">
+  <label>Room<input name="room" required maxlength="40"></label>
+  <label>What is it?<select name="type" id="type"></select></label>
+  <label class="full">What is happening?<textarea name="detail" required maxlength="400"></textarea></label>
+  <div class="full" id="tips"></div>
+  <label class="full" style="display:flex;align-items:center;gap:.6rem"><input type="checkbox" name="urgent" style="width:1.4rem;min-height:1.4rem"> It is stopping a class or exam right now</label>
+  <div class="full"><button class="go">Send report</button></div>
+ </form><p id="sent" role="status" style="margin:.8rem 0 0" hidden></p></section>
+<h2>Technician board</h2><div class="board" id="board"></div>
+</main>
+<script src="../assets/apps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
